@@ -379,16 +379,30 @@ function escapeHTML(value){
   }[c]));
 }
 
-async function apiRequest(endpoint){
-  const response = await fetch(API_BASE + endpoint);
-  const data = await response.json();
+async function apiRequest(endpoint) {
+  const response = await fetch(`${API_BASE}${endpoint}`);
+  const text = await response.text();
 
-  if(!response.ok){
-    throw new Error(data.message || data.error || `HTTP ${response.status}`);
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch (error) {
+    throw new Error(
+      `HTTP ${response.status}: Respons server tidak valid`
+    );
   }
 
-  if(data.errors && Object.keys(data.errors).length){
-    throw new Error(Object.values(data.errors).join(", "));
+  if (!response.ok) {
+    const detail = data?.errors
+      ? JSON.stringify(data.errors)
+      : data?.message || text;
+
+    throw new Error(`HTTP ${response.status}: ${detail}`);
+  }
+
+  if (data?.errors && Object.keys(data.errors).length > 0) {
+    throw new Error(JSON.stringify(data.errors));
   }
 
   return data;
