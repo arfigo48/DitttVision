@@ -5,53 +5,296 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090e0c">
+<meta name="description" content="DitttVision - Football Intelligence and Match Statistics">
 <title>DitttVision - Football Intelligence</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090e0c;color:#f1f5f2;font-family:Arial,sans-serif}
-header{padding:22px 6%;border-bottom:1px solid #26332c;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900;letter-spacing:1px}
-.logo span{color:#35df85}
-.status{font-size:11px;color:#35df85}
-nav{display:flex;gap:22px;padding:18px 6%;overflow-x:auto;border-bottom:1px solid #26332c}
-nav a{color:#a7b5aa;text-decoration:none;font-size:13px;white-space:nowrap}
-nav a:hover{color:#35df85}
-main{max-width:1100px;margin:auto;padding:30px 5%}
-h1{font-size:27px;margin-bottom:9px}
-.sub{color:#84938a;font-size:13px;margin-bottom:18px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}
-.card{background:#111a15;border:1px solid #26352b;border-radius:13px;padding:18px}
-.card small{color:#91a095}
-.card h2{font-size:23px;margin-top:12px}
-.green{color:#35df85}
-.section-title{font-size:17px;margin:25px 0 15px}
-.match{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111a15;border:1px solid #26352b;border-radius:12px;padding:17px;margin-bottom:12px}
-.match-info{flex:1;min-width:180px}
-.match p{font-size:12px;color:#91a095;margin-top:7px;line-height:1.5}
-.teams{display:flex;align-items:center;gap:10px;margin-top:13px;font-weight:bold}
-.team{display:flex;align-items:center;gap:7px;flex:1}
-.team img{width:27px;height:27px;object-fit:contain}
-.vs{color:#84938a;font-size:12px}
-button{background:#35df85;color:#07110b;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:hover{background:#20c46d}
-input,select{background:#111a15;color:white;border:1px solid #34473a;padding:12px;border-radius:8px;width:100%;margin:8px 0 15px}
-.panel{background:#111a15;border:1px solid #26352b;border-radius:13px;padding:20px;margin-top:15px}
-label{font-size:13px;color:#b6c4b9}
-footer{text-align:center;color:#718078;font-size:12px;padding:35px}
-.message{color:#91a095;font-size:13px;padding:15px 0;line-height:1.6}
-.error{color:#ff8888}
-.match-status{font-size:11px;color:#35df85;margin-top:8px}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:#090e0c;
+color:#f1f5f2;
+font-family:Arial,sans-serif;
+}
+
+header{
+padding:22px 6%;
+border-bottom:1px solid #26332c;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.logo{
+font-size:24px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.logo span{
+color:#35df85;
+}
+
+.status{
+font-size:11px;
+color:#f0b45c;
+}
+
+nav{
+display:flex;
+gap:22px;
+padding:18px 6%;
+overflow-x:auto;
+border-bottom:1px solid #26332c;
+}
+
+nav a{
+color:#a7b5aa;
+text-decoration:none;
+font-size:13px;
+white-space:nowrap;
+}
+
+nav a:hover{
+color:#35df85;
+}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:30px 5%;
+}
+
+h1{
+font-size:27px;
+margin-bottom:9px;
+}
+
+.sub{
+color:#84938a;
+font-size:13px;
+margin-bottom:18px;
+line-height:1.6;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin-bottom:25px;
+}
+
+.card{
+background:#111a15;
+border:1px solid #26352b;
+border-radius:13px;
+padding:18px;
+}
+
+.card small{
+color:#91a095;
+}
+
+.card h2{
+font-size:23px;
+margin-top:12px;
+}
+
+.green{
+color:#35df85;
+}
+
+.section-title{
+font-size:17px;
+margin:25px 0 15px;
+}
+
+.match{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+background:#111a15;
+border:1px solid #26352b;
+border-radius:12px;
+padding:17px;
+margin-bottom:12px;
+}
+
+.match-info{
+flex:1;
+min-width:180px;
+}
+
+.match p{
+font-size:12px;
+color:#91a095;
+margin-top:7px;
+line-height:1.5;
+}
+
+.teams{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:13px;
+font-weight:bold;
+}
+
+.team{
+display:flex;
+align-items:center;
+gap:7px;
+flex:1;
+min-width:0;
+}
+
+.team span{
+overflow-wrap:anywhere;
+}
+
+.team img{
+width:27px;
+height:27px;
+object-fit:contain;
+flex-shrink:0;
+}
+
+.vs{
+color:#84938a;
+font-size:12px;
+white-space:nowrap;
+}
+
+.match-status{
+font-size:11px;
+color:#35df85;
+margin-top:8px;
+}
+
+button{
+background:#35df85;
+color:#07110b;
+border:0;
+padding:11px 16px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#20c46d;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+input,select{
+background:#111a15;
+color:white;
+border:1px solid #34473a;
+padding:12px;
+border-radius:8px;
+width:100%;
+margin:8px 0 15px;
+}
+
+.panel{
+background:#111a15;
+border:1px solid #26352b;
+border-radius:13px;
+padding:20px;
+margin-top:15px;
+}
+
+label{
+font-size:13px;
+color:#b6c4b9;
+}
+
+.message{
+color:#91a095;
+font-size:13px;
+padding:15px 0;
+line-height:1.6;
+}
+
+.error{
+color:#ff8888;
+}
+
+.analysis-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.analysis-grid .card{
+margin-top:10px;
+}
+
+.analysis-grid p{
+font-size:13px;
+line-height:1.8;
+color:#b9c7bd;
+}
+
+.h2h-item{
+background:#111a15;
+border:1px solid #26352b;
+padding:14px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.h2h-item p{
+color:#91a095;
+font-size:12px;
+margin-top:7px;
+}
+
+footer{
+text-align:center;
+color:#718078;
+font-size:12px;
+padding:35px;
+}
+
 @media(max-width:600px){
-.stats{grid-template-columns:1fr}
-.match{flex-wrap:wrap}
-.match button{width:100%}
-h1{font-size:23px}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.analysis-grid{
+grid-template-columns:1fr;
+}
+
+.match{
+flex-wrap:wrap;
+}
+
+.match button{
+width:100%;
+}
+
+h1{
+font-size:23px;
+}
+
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <div class="logo">DITTT<span>VISION</span></div>
 <div class="status" id="apiStatus">● MENGHUBUNGKAN API</div>
@@ -66,27 +309,38 @@ h1{font-size:23px}
 </nav>
 
 <main id="dashboard">
+
 <h1>Football Intelligence</h1>
-<p class="sub">Analisis pertandingan sepak bola berbasis data dan statistik aktual.</p>
+
+<p class="sub">
+Analisis pertandingan sepak bola berbasis data dan statistik aktual.
+</p>
 
 <div class="stats">
+
 <div class="card">
 <small>Data Provider</small>
 <h2 class="green">API-Football</h2>
 </div>
+
 <div class="card">
 <small>Analysis Engine</small>
-<h2>DitttVision AI</h2>
+<h2>DitttVision</h2>
 </div>
+
 <div class="card">
 <small>Platform</small>
 <h2>Web + PWA</h2>
 </div>
+
 </div>
 
-<h3 class="section-title" id="matches">Match Center</h3>
+<h3 class="section-title" id="matches">
+Match Center
+</h3>
 
 <div class="panel">
+
 <label>Pilih tanggal pertandingan</label>
 <input type="date" id="matchDate">
 
@@ -95,266 +349,874 @@ h1{font-size:23px}
 <option value="">Semua kompetisi</option>
 </select>
 
-<button onclick="loadMatches()">Cari Pertandingan</button>
+<button id="searchButton" onclick="loadMatches()">
+Cari Pertandingan
+</button>
 
 <div id="matchesList">
 <p class="message">Memuat pertandingan...</p>
 </div>
+
 </div>
 
-<h3 class="section-title" id="analysis">Match Analysis</h3>
+<h3 class="section-title" id="analysis">
+Match Analysis
+</h3>
 
 <div class="panel">
+
 <label>Home Team</label>
-<input id="home" placeholder="Nama tim kandang">
+<input id="home" placeholder="Nama tim kandang" readonly>
 
 <label>Away Team</label>
-<input id="away" placeholder="Nama tim tandang">
+<input id="away" placeholder="Nama tim tandang" readonly>
 
-<button onclick="analyze()">Pilih Pertandingan</button>
-<div id="result" style="margin-top:20px"></div>
-</div>
+<button id="analyzeButton" onclick="analyze()">
+Analisis Pertandingan
+</button>
 
-<h3 class="section-title" id="predictions">Statistics Center</h3>
-<div class="card">
-<p class="sub">
-Pusat statistik DitttVision akan menggunakan data pertandingan,
-performa tim, riwayat pertemuan, dan statistik aktual.
+<div id="result" style="margin-top:20px">
+<p class="message">
+Pilih pertandingan dari Match Center untuk memulai analisis.
 </p>
-<p class="green">Analisis berbasis data, bukan angka rekaan.</p>
 </div>
+
+</div>
+
+<h3 class="section-title" id="predictions">
+Statistics Center
+</h3>
+
+<div class="card">
+
+<p class="sub">
+Statistik pertandingan, performa tim, dan riwayat pertemuan
+dianalisis berdasarkan data yang tersedia.
+</p>
+
+<p class="green">
+Football Intelligence Platform
+</p>
+
+</div>
+
 </main>
 
 <footer id="about">
-DITTTVISION © 2026<br><br>
+DITTTVISION © 2026
+<br><br>
 Football Intelligence Platform
 </footer>
 
 <script>
-const API_BASE = "https://ditttvision-v2.arfigo48.workers.dev";
 
-const dateInput = document.getElementById("matchDate");
-const leagueInput = document.getElementById("league");
-const matchesList = document.getElementById("matchesList");
-const apiStatus = document.getElementById("apiStatus");
+/* ==================================
+   KONFIGURASI API
+================================== */
+
+const API_BASE =
+"https://ditttvision-v2.arfigo48.workers.dev";
+
+let selectedMatch = null;
+
+const dateInput =
+document.getElementById("matchDate");
+
+const leagueInput =
+document.getElementById("league");
+
+const matchesList =
+document.getElementById("matchesList");
+
+const apiStatus =
+document.getElementById("apiStatus");
+
+
+/* ==================================
+   TANGGAL LOKAL
+================================== */
 
 function localDate(){
-const d = new Date();
-const offset = d.getTimezoneOffset();
-return new Date(d.getTime() - offset * 60000)
-.toISOString().slice(0,10);
+
+const date = new Date();
+
+const offset =
+date.getTimezoneOffset();
+
+return new Date(
+date.getTime() - offset * 60000
+).toISOString().slice(0,10);
+
 }
 
 dateInput.value = localDate();
 
+
+/* ==================================
+   HTML ESCAPE
+================================== */
+
 function escapeHTML(value){
-return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+return String(value ?? "").replace(
+/[&<>"']/g,
+char => ({
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
 "'":"&#039;"
-}[char]));
+}[char])
+);
+
 }
+
+
+/* ==================================
+   FORMAT TANGGAL
+================================== */
+
+function formatDate(value){
+
+if(!value) return "-";
+
+return new Date(value).toLocaleString(
+"id-ID",
+{
+dateStyle:"medium",
+timeStyle:"short"
+}
+);
+
+}
+
+
+/* ==================================
+   API REQUEST
+================================== */
 
 async function apiRequest(endpoint){
-const response = await fetch(API_BASE + endpoint);
-const data = await response.json();
 
-if(!response.ok){
-throw new Error(data.message || "HTTP " + response.status);
+const response = await fetch(
+API_BASE + endpoint
+);
+
+let data;
+
+try{
+data = await response.json();
+}catch{
+throw new Error("Respons API tidak valid.");
 }
 
-if(data.errors && Object.keys(data.errors).length){
+if(!response.ok){
+
+throw new Error(
+data.message ||
+data.error ||
+"HTTP " + response.status
+);
+
+}
+
+if(
+data.errors &&
+Object.keys(data.errors).length
+){
+
 throw new Error(
 Object.values(data.errors).join(", ")
 );
+
 }
 
 return data;
+
 }
+
+
+/* ==================================
+   STATUS API
+================================== */
 
 async function checkAPI(){
+
 try{
-await apiRequest("/api/status");
-apiStatus.textContent = "● API ONLINE";
-apiStatus.style.color = "#35df85";
+
+const data = await apiRequest(
+"/api/status"
+);
+
+if(data.success){
+
+apiStatus.textContent =
+"● API ONLINE";
+
+apiStatus.style.color =
+"#35df85";
+
+}
+
 }catch(error){
-apiStatus.textContent = "● API CHECK";
-apiStatus.style.color = "#f0b45c";
+
+apiStatus.textContent =
+"● API CHECK";
+
+apiStatus.style.color =
+"#f0b45c";
+
 }
+
 }
+
+
+/* ==================================
+   LOAD LEAGUES
+================================== */
 
 async function loadLeagues(){
+
 try{
-const data = await apiRequest("/api/leagues");
-const leagues = data.response || [];
+
+const data = await apiRequest(
+"/api/leagues"
+);
+
+const leagues =
+data.response || [];
 
 leagues.sort((a,b) =>
-(a.league?.name || "").localeCompare(b.league?.name || "")
+(a.league?.name || "").localeCompare(
+b.league?.name || ""
+)
 );
 
 leagues.forEach(item => {
-if(!item.league?.id || !item.league?.name) return;
 
-const option = document.createElement("option");
-option.value = item.league.id;
+if(
+!item.league?.id ||
+!item.league?.name
+) return;
+
+const option =
+document.createElement("option");
+
+option.value =
+item.league.id;
+
 option.textContent =
 item.league.name +
-(item.country?.name ? " - " + item.country.name : "");
+(
+item.country?.name
+? " - " + item.country.name
+: ""
+);
 
 leagueInput.appendChild(option);
+
 });
 
 }catch(error){
-console.log("Kompetisi belum dapat dimuat:", error.message);
-}
+
+console.log(
+"Gagal memuat kompetisi:",
+error.message
+);
+
 }
 
-function formatDate(value){
-if(!value) return "-";
-return new Date(value).toLocaleString("id-ID",{
-dateStyle:"medium",
-timeStyle:"short"
-});
 }
+
+
+/* ==================================
+   MATCH CARD
+================================== */
 
 function matchCard(item){
-const fixture = item.fixture || {};
-const teams = item.teams || {};
-const league = item.league || {};
-const home = teams.home || {};
-const away = teams.away || {};
-const status = fixture.status || {};
 
-const homeName = home.name || "Home";
-const awayName = away.name || "Away";
-const homeLogo = home.logo || "";
-const awayLogo = away.logo || "";
+const fixture =
+item.fixture || {};
 
-const score = item.goals || {};
-const finished = ["FT","AET","PEN"].includes(status.short);
-const started = status.short !== "NS";
+const teams =
+item.teams || {};
+
+const league =
+item.league || {};
+
+const home =
+teams.home || {};
+
+const away =
+teams.away || {};
+
+const status =
+fixture.status || {};
+
+const score =
+item.goals || {};
+
+const started =
+status.short !== "NS";
+
+const homeName =
+home.name || "Home";
+
+const awayName =
+away.name || "Away";
+
+const homeLogo =
+home.logo || "";
+
+const awayLogo =
+away.logo || "";
+
+const fixtureId =
+fixture.id || "";
 
 return `
+
 <div class="match">
+
 <div class="match-info">
-<strong>${escapeHTML(league.name || "Kompetisi")}</strong>
-<p>${escapeHTML(league.country || "")} · ${escapeHTML(formatDate(fixture.date))}</p>
+
+<strong>
+${escapeHTML(league.name || "Kompetisi")}
+</strong>
+
+<p>
+${escapeHTML(league.country || "")}
+·
+${escapeHTML(formatDate(fixture.date))}
+</p>
 
 <div class="teams">
+
 <div class="team">
-${homeLogo ? `<img src="${escapeHTML(homeLogo)}" alt="" onerror="this.style.display='none'">` : ""}
+
+${homeLogo ? `
+<img
+src="${escapeHTML(homeLogo)}"
+alt=""
+onerror="this.style.display='none'"
+>
+` : ""}
+
 <span>${escapeHTML(homeName)}</span>
+
 </div>
 
-<span class="vs">${started
-? escapeHTML(score.home ?? 0) + " - " + escapeHTML(score.away ?? 0)
-: "VS"}</span>
+<span class="vs">
+
+${started
+? escapeHTML(score.home ?? 0) +
+" - " +
+escapeHTML(score.away ?? 0)
+: "VS"}
+
+</span>
 
 <div class="team">
-${awayLogo ? `<img src="${escapeHTML(awayLogo)}" alt="" onerror="this.style.display='none'">` : ""}
+
+${awayLogo ? `
+<img
+src="${escapeHTML(awayLogo)}"
+alt=""
+onerror="this.style.display='none'"
+>
+` : ""}
+
 <span>${escapeHTML(awayName)}</span>
+
 </div>
+
 </div>
 
 <div class="match-status">
+
 ${escapeHTML(status.long || "Status belum tersedia")}
-${status.elapsed != null ? " · " + status.elapsed + "'" : ""}
+
+${status.elapsed != null
+? " · " + status.elapsed + "'"
+: ""}
+
 </div>
+
 </div>
 
 <button
-data-home="${escapeHTML(homeName)}"
-data-away="${escapeHTML(awayName)}"
-class="select-match">
+class="select-match"
+data-fixture-id="${escapeHTML(fixtureId)}"
+>
 Pilih
 </button>
+
 </div>
+
 `;
+
 }
+
+
+/* ==================================
+   LOAD MATCHES
+================================== */
 
 async function loadMatches(){
-const date = dateInput.value;
-const league = leagueInput.value;
+
+const date =
+dateInput.value;
+
+const league =
+leagueInput.value;
 
 if(!date){
+
 matchesList.innerHTML =
 '<p class="message error">Pilih tanggal terlebih dahulu.</p>';
+
 return;
+
 }
+
+selectedMatch = null;
+
+document.getElementById("home").value = "";
+document.getElementById("away").value = "";
+
+document.getElementById("result").innerHTML =
+'<p class="message">Pilih pertandingan untuk memulai analisis.</p>';
 
 matchesList.innerHTML =
 '<p class="message">Mengambil data pertandingan...</p>';
 
+const searchButton =
+document.getElementById("searchButton");
+
+searchButton.disabled = true;
+
 try{
-let endpoint = "/api/fixtures?date=" + encodeURIComponent(date);
+
+let endpoint =
+"/api/fixtures?date=" +
+encodeURIComponent(date);
 
 if(league){
-endpoint += "&league=" + encodeURIComponent(league);
+
+endpoint +=
+"&league=" +
+encodeURIComponent(league);
+
 }
 
-const data = await apiRequest(endpoint);
-const matches = data.response || [];
+const data =
+await apiRequest(endpoint);
+
+const matches =
+data.response || [];
 
 if(matches.length === 0){
+
 matchesList.innerHTML =
 '<p class="message">Tidak ada pertandingan yang ditemukan pada tanggal tersebut.</p>';
+
 return;
+
 }
 
 matchesList.innerHTML =
-`<p class="message green">${matches.length} pertandingan ditemukan.</p>` +
+
+'<p class="message green">' +
+matches.length +
+' pertandingan ditemukan.</p>' +
+
 matches.map(matchCard).join("");
 
-matchesList.querySelectorAll(".select-match").forEach(button => {
-button.addEventListener("click", () => {
-document.getElementById("home").value = button.dataset.home;
-document.getElementById("away").value = button.dataset.away;
-document.getElementById("analysis").scrollIntoView({
+matchesList
+.querySelectorAll(".select-match")
+.forEach(button => {
+
+button.addEventListener(
+"click",
+() => {
+
+const fixtureId =
+button.dataset.fixtureId;
+
+const item =
+matches.find(match =>
+String(match.fixture?.id) ===
+String(fixtureId)
+);
+
+if(!item) return;
+
+const fixture =
+item.fixture || {};
+
+const teams =
+item.teams || {};
+
+const leagueData =
+item.league || {};
+
+selectedMatch = {
+
+fixtureId:
+fixture.id,
+
+home:
+teams.home?.name,
+
+away:
+teams.away?.name,
+
+homeId:
+teams.home?.id,
+
+awayId:
+teams.away?.id,
+
+leagueId:
+leagueData.id,
+
+season:
+leagueData.season
+
+};
+
+document.getElementById("home").value =
+selectedMatch.home || "";
+
+document.getElementById("away").value =
+selectedMatch.away || "";
+
+document.getElementById("result").innerHTML =
+'<p class="message green">Pertandingan berhasil dipilih. Tekan Analisis Pertandingan.</p>';
+
+document.getElementById("analysis")
+.scrollIntoView({
 behavior:"smooth"
 });
-});
+
+}
+);
+
 });
 
-apiStatus.textContent = "● DATA BERHASIL DIMUAT";
+apiStatus.textContent =
+"● DATA BERHASIL DIMUAT";
+
+apiStatus.style.color =
+"#35df85";
 
 }catch(error){
+
 console.error(error);
 
-let message = error.message || "Terjadi kesalahan.";
+let message =
+error.message || "Terjadi kesalahan.";
 
-if(message.toLowerCase().includes("ratelimit")){
-message = "Batas permintaan API tercapai. Tunggu hingga kuota permintaan tersedia kembali.";
+if(
+message.toLowerCase().includes("ratelimit")
+){
+
+message =
+"Batas permintaan API tercapai. Tunggu hingga kuota tersedia kembali.";
+
 }
 
 matchesList.innerHTML =
 '<p class="message error">Gagal mengambil data: ' +
 escapeHTML(message) +
 '</p>';
-}
+
+}finally{
+
+searchButton.disabled = false;
+
 }
 
-function analyze(){
-const home = document.getElementById("home").value.trim();
-const away = document.getElementById("away").value.trim();
+}
 
-if(!home || !away){
-alert("Pilih pertandingan atau masukkan kedua nama tim.");
+
+/* ==================================
+   STATISTIK TIM
+================================== */
+
+function teamSummary(stats){
+
+if(!stats){
+
+return `
+<p class="message">
+Statistik tim belum tersedia.
+</p>
+`;
+
+}
+
+const fixtures =
+stats.fixtures || {};
+
+const goals =
+stats.goals || {};
+
+return `
+
+<p>Jumlah pertandingan:
+<b>${escapeHTML(fixtures.played?.total ?? "-")}</b>
+</p>
+
+<p>Menang:
+<b>${escapeHTML(fixtures.wins?.total ?? "-")}</b>
+</p>
+
+<p>Seri:
+<b>${escapeHTML(fixtures.draws?.total ?? "-")}</b>
+</p>
+
+<p>Kalah:
+<b>${escapeHTML(fixtures.loses?.total ?? "-")}</b>
+</p>
+
+<p>Rata-rata gol memasukkan:
+<b>${escapeHTML(goals.for?.average?.total ?? "-")}</b>
+</p>
+
+<p>Rata-rata kebobolan:
+<b>${escapeHTML(goals.against?.average?.total ?? "-")}</b>
+</p>
+
+<p>Clean sheet:
+<b>${escapeHTML(stats.clean_sheet?.total ?? "-")}</b>
+</p>
+
+`;
+
+}
+
+
+/* ==================================
+   HEAD TO HEAD
+================================== */
+
+function h2hSummary(matches){
+
+if(!matches.length){
+
+return `
+<p class="message">
+Riwayat pertemuan belum tersedia.
+</p>
+`;
+
+}
+
+return matches.map(match => {
+
+const home =
+match.teams?.home?.name || "Home";
+
+const away =
+match.teams?.away?.name || "Away";
+
+const goals =
+match.goals || {};
+
+return `
+
+<div class="h2h-item">
+
+<strong>
+${escapeHTML(home)}
+${escapeHTML(goals.home ?? "-")}
+-
+${escapeHTML(goals.away ?? "-")}
+${escapeHTML(away)}
+</strong>
+
+<p>
+${escapeHTML(formatDate(match.fixture?.date))}
+</p>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* ==================================
+   ANALISIS PERTANDINGAN
+================================== */
+
+async function analyze(){
+
+if(!selectedMatch){
+
+alert(
+"Pilih pertandingan dari Match Center terlebih dahulu."
+);
+
 return;
+
 }
 
-document.getElementById("result").innerHTML =
-'<p class="green">Pertandingan berhasil dipilih.</p>' +
-'<h2 style="margin:15px 0">' +
-escapeHTML(home) + ' vs ' + escapeHTML(away) +
-'</h2>' +
-'<p class="sub">Tim siap dianalisis. Tahap berikutnya akan menghubungkan statistik performa, riwayat pertemuan, dan data pertandingan.</p>';
+const m =
+selectedMatch;
+
+const result =
+document.getElementById("result");
+
+const analyzeButton =
+document.getElementById("analyzeButton");
+
+result.innerHTML =
+'<p class="message green">Mengambil statistik kedua tim dan riwayat pertemuan...</p>';
+
+analyzeButton.disabled = true;
+
+try{
+
+const h2hURL =
+
+"/api/h2h?h2h=" +
+encodeURIComponent(
+m.homeId + "-" + m.awayId
+) +
+"&last=5";
+
+const homeURL =
+
+"/api/team-statistics?league=" +
+encodeURIComponent(m.leagueId) +
+"&season=" +
+encodeURIComponent(m.season) +
+"&team=" +
+encodeURIComponent(m.homeId);
+
+const awayURL =
+
+"/api/team-statistics?league=" +
+encodeURIComponent(m.leagueId) +
+"&season=" +
+encodeURIComponent(m.season) +
+"&team=" +
+encodeURIComponent(m.awayId);
+
+const [
+h2hData,
+homeData,
+awayData
+] = await Promise.all([
+
+apiRequest(h2hURL),
+apiRequest(homeURL),
+apiRequest(awayURL)
+
+]);
+
+const h2h =
+h2hData.response || [];
+
+const homeStats =
+homeData.response?.[0];
+
+const awayStats =
+awayData.response?.[0];
+
+result.innerHTML = `
+
+<h2 class="green">
+${escapeHTML(m.home)}
+vs
+${escapeHTML(m.away)}
+</h2>
+
+<div class="analysis-grid">
+
+<div class="card">
+
+<h3 class="green">
+${escapeHTML(m.home)}
+</h3>
+
+${teamSummary(homeStats)}
+
+</div>
+
+<div class="card">
+
+<h3 class="green">
+${escapeHTML(m.away)}
+</h3>
+
+${teamSummary(awayStats)}
+
+</div>
+
+</div>
+
+<h3 class="section-title">
+Head to Head
+</h3>
+
+${h2hSummary(h2h)}
+
+<p class="message">
+
+Analisis menggunakan statistik kompetisi yang tersedia.
+Data yang tidak tersedia ditampilkan sebagai tanda "-",
+bukan dianggap bernilai nol.
+
+Statistik historis tidak menjamin hasil pertandingan mendatang.
+
+</p>
+
+`;
+
+apiStatus.textContent =
+"● ANALISIS SELESAI";
+
+}catch(error){
+
+console.error(error);
+
+result.innerHTML =
+
+'<p class="message error">' +
+'Gagal mengambil statistik: ' +
+escapeHTML(error.message) +
+'</p>';
+
+}finally{
+
+analyzeButton.disabled = false;
+
 }
 
-checkAPI();
-loadLeagues();
-loadMatches();
+}
+
+
+/* ==================================
+   INISIALISASI
+================================== */
+
+async function initialize(){
+
+await checkAPI();
+
+await loadLeagues();
+
+await loadMatches();
+
+}
+
+initialize();
+
 </script>
+
 </body>
 </html>
