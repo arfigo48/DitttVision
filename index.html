@@ -554,40 +554,79 @@ function getTeamStats(response){
   return response?.response || response;
 }
 
+
 async function analyzeMatch(){
   if(!selectedMatch) return;
 
-  const m=selectedMatch;
-  $("analysisContent").innerHTML='<div class="loading">Mengambil statistik kedua tim dan riwayat pertemuan...</div>';
+  const m = selectedMatch;
+  const cacheKey = `dv_analysis_${m.fixtureId}`;
 
-  try{
-    const [homeResult,awayResult,h2hResult] = await Promise.all([
-      apiRequest(`/api/team-statistics?league=${m.leagueId}&season=${m.season}&team=${m.homeId}`),
-      apiRequest(`/api/team-statistics?league=${m.leagueId}&season=${m.season}&team=${m.awayId}`),
-      apiRequest(`/api/h2h?h2h=${m.homeId}-${m.awayId}&last=5`)
-    ]);
+  // Gunakan cache browser selama 30 menit
+  try {
+    const saved = JSON.parse(
+      sessionStorage.getItem(cacheKey) || "null"
+    );
 
-    const home=getTeamStats(homeResult);
-    const away=getTeamStats(awayResult);
-    const h2h=h2hResult.response || [];
+    if(saved && Date.now() - saved.time < 30 * 60 * 1000){
+      lastAnalysis = saved.data;
+      renderAnalysis(saved.data);
+      renderPrediction(saved.data);
+      return;
+    }
+  } catch(e) {}
 
-    const analysis={
-      home,away,h2h,match:m,
-      timestamp:new Date().toISOString()
+  $("analysisContent").innerHTML =
+    '<div class="loading">Mengambil data secara bertahap...</div>';
+
+  try {
+    // Ambil statistik tim kandang
+    const homeResult = await apiRequest(
+      `/api/team-statistics?league=${m.leagueId}&season=${m.season}&team=${m.homeId}`
+    );
+
+    // Ambil statistik tim tandang
+    const awayResult = await apiRequest(
+      `/api/team-statistics?league=${m.leagueId}&season=${m.season}&team=${m.awayId}`
+    );
+
+    // Ambil riwayat H2H
+    const h2hResult = await apiRequest(
+      `/api/h2h?h2h=${m.homeId}-${m.awayId}&last=5`
+    );
+
+    const analysis = {
+      home: getTeamStats(homeResult),
+      away: getTeamStats(awayResult),
+      h2h: h2hResult.response || [],
+      match: m,
+      timestamp: new Date().toISOString()
     };
 
-    lastAnalysis=analysis;
+    lastAnalysis = analysis;
+
+    sessionStorage.setItem(cacheKey, JSON.stringify({
+      time: Date.now(),
+      data: analysis
+    }));
+
     renderAnalysis(analysis);
     renderPrediction(analysis);
     saveHistory(analysis);
 
-  }catch(error){
-    $("analysisContent").innerHTML=`
-      <div class="error">Analisis belum berhasil: ${escapeHTML(error.message)}
-      <br><br>Pastikan liga menyediakan statistik tim untuk musim tersebut.</div>
-      <button class="secondary" onclick="analyzeMatch()">Coba Lagi</button>`;
+  } catch(error) {
+    $("analysisContent").innerHTML = `
+      <div class="error">
+        Gagal mengambil analisis: ${escapeHTML(error.message)}
+        <br><br>
+        Data belum berhasil dimuat. Coba kembali setelah beberapa saat.
+      </div>
+      <button class="secondary" onclick="analyzeMatch()">
+        Coba Lagi
+      </button>
+    `;
   }
 }
+
 
 function statValue(obj,path){
   return path.split(".").reduce((a,k)=>a?.[k],obj);
