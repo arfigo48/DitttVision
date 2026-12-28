@@ -1052,148 +1052,160 @@ ${escapeHTML(formatDate(match.fixture?.date))}
    ANALISIS PERTANDINGAN
 ================================== */
 
+
 async function analyze(){
 
 if(!selectedMatch){
-
-alert(
-"Pilih pertandingan dari Match Center terlebih dahulu."
-);
-
+alert("Pilih pertandingan terlebih dahulu.");
 return;
-
 }
 
-const m =
-selectedMatch;
+const m = selectedMatch;
+const result = document.getElementById("result");
+const button = document.getElementById("analyzeButton");
 
-const result =
-document.getElementById("result");
+const cacheKey = "ditttvision_analysis_" + [
+m.homeId,
+m.awayId,
+m.leagueId,
+m.season
+].join("_");
 
-const analyzeButton =
-document.getElementById("analyzeButton");
+const CACHE_TIME = 30 * 60 * 1000;
 
-result.innerHTML =
-'<p class="message green">Mengambil statistik kedua tim dan riwayat pertemuan...</p>';
-
-analyzeButton.disabled = true;
+button.disabled = true;
 
 try{
 
-const h2hURL =
+result.innerHTML =
+'<p class="message green">Memeriksa data statistik...</p>';
 
+let analysisData = null;
+
+try{
+const cached = sessionStorage.getItem(cacheKey);
+
+if(cached){
+const parsed = JSON.parse(cached);
+
+if(Date.now() - parsed.time < CACHE_TIME){
+analysisData = parsed.data;
+}
+}
+}catch(e){
+console.log("Cache tidak tersedia.");
+}
+
+if(!analysisData){
+
+const h2hURL =
 "/api/h2h?h2h=" +
-encodeURIComponent(
-m.homeId + "-" + m.awayId
-) +
+encodeURIComponent(m.homeId + "-" + m.awayId) +
 "&last=5";
 
 const homeURL =
-
 "/api/team-statistics?league=" +
 encodeURIComponent(m.leagueId) +
-"&season=" +
-encodeURIComponent(m.season) +
-"&team=" +
-encodeURIComponent(m.homeId);
+"&season=" + encodeURIComponent(m.season) +
+"&team=" + encodeURIComponent(m.homeId);
 
 const awayURL =
-
 "/api/team-statistics?league=" +
 encodeURIComponent(m.leagueId) +
-"&season=" +
-encodeURIComponent(m.season) +
-"&team=" +
-encodeURIComponent(m.awayId);
+"&season=" + encodeURIComponent(m.season) +
+"&team=" + encodeURIComponent(m.awayId);
 
-const [
-h2hData,
-homeData,
-awayData
-] = await Promise.all([
+result.innerHTML =
+'<p class="message green">Mengambil statistik tim kandang...</p>';
 
-apiRequest(h2hURL),
-apiRequest(homeURL),
-apiRequest(awayURL)
+const homeData = await apiRequest(homeURL);
 
-]);
+result.innerHTML =
+'<p class="message green">Mengambil statistik tim tandang...</p>';
 
-const h2h =
-h2hData.response || [];
+const awayData = await apiRequest(awayURL);
 
-const homeStats =
-homeData.response?.[0];
+result.innerHTML =
+'<p class="message green">Mengambil riwayat Head-to-Head...</p>';
 
-const awayStats =
-awayData.response?.[0];
+const h2hData = await apiRequest(h2hURL);
+
+analysisData = {
+homeStats: homeData.response?.[0] || null,
+awayStats: awayData.response?.[0] || null,
+h2h: h2hData.response || []
+};
+
+sessionStorage.setItem(cacheKey, JSON.stringify({
+time: Date.now(),
+data: analysisData
+}));
+
+}
+
+const homeStats = analysisData.homeStats;
+const awayStats = analysisData.awayStats;
+const h2h = analysisData.h2h;
 
 result.innerHTML = `
 
 <h2 class="green">
-${escapeHTML(m.home)}
-vs
-${escapeHTML(m.away)}
+${escapeHTML(m.home)} vs ${escapeHTML(m.away)}
 </h2>
 
 <div class="analysis-grid">
 
 <div class="card">
-
-<h3 class="green">
-${escapeHTML(m.home)}
-</h3>
-
+<h3 class="green">${escapeHTML(m.home)}</h3>
 ${teamSummary(homeStats)}
-
 </div>
 
 <div class="card">
-
-<h3 class="green">
-${escapeHTML(m.away)}
-</h3>
-
+<h3 class="green">${escapeHTML(m.away)}</h3>
 ${teamSummary(awayStats)}
-
 </div>
 
 </div>
 
-<h3 class="section-title">
-Head to Head
-</h3>
+<h3 class="section-title">Head to Head</h3>
 
 ${h2hSummary(h2h)}
 
+<p class="message green">
+${analysisData ? "Data analisis berhasil ditampilkan." : ""}
+</p>
+
 <p class="message">
-
-Analisis menggunakan statistik kompetisi yang tersedia.
-Data yang tidak tersedia ditampilkan sebagai tanda "-",
-bukan dianggap bernilai nol.
-
-Statistik historis tidak menjamin hasil pertandingan mendatang.
-
+Data statistik ditampilkan sesuai ketersediaan API.
+Statistik historis bukan jaminan hasil pertandingan.
 </p>
 
 `;
 
-apiStatus.textContent =
-"● ANALISIS SELESAI";
-
 }catch(error){
 
-console.error(error);
+const message = error.message || "";
+
+if(
+message.toLowerCase().includes("ratelimit") ||
+message.toLowerCase().includes("rate limit")
+){
 
 result.innerHTML =
+'<p class="message error">API-Football sedang mencapai batas permintaan per menit. Tunggu sampai kuota tersedia kembali, lalu coba sekali lagi.</p>';
 
-'<p class="message error">' +
-'Gagal mengambil statistik: ' +
-escapeHTML(error.message) +
+}else{
+
+result.innerHTML =
+'<p class="message error">Gagal mengambil statistik: ' +
+escapeHTML(message) +
 '</p>';
+
+}
 
 }finally{
 
-analyzeButton.disabled = false;
+button.disabled = false;
 
 }
 
