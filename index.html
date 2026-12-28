@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e0c">
+<title>DitttVision - Football Intelligence</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090e0c;color:#f1f5f2;font-family:Arial,sans-serif}
+header{padding:22px 6%;border-bottom:1px solid #26332c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span{color:#35df85}
+.status{font-size:11px;color:#35df85}
+nav{display:flex;gap:22px;padding:18px 6%;overflow-x:auto;border-bottom:1px solid #26332c}
+nav a{color:#a7b5aa;text-decoration:none;font-size:13px;white-space:nowrap}
+nav a:hover{color:#35df85}
+main{max-width:1100px;margin:auto;padding:30px 5%}
+h1{font-size:27px;margin-bottom:9px}
+.sub{color:#84938a;font-size:13px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}
+.card{background:#111a15;border:1px solid #26352b;border-radius:13px;padding:18px}
+.card small{color:#91a095}
+.card h2{font-size:23px;margin-top:12px}
+.green{color:#35df85}
+.section-title{font-size:17px;margin:25px 0 15px}
+.match{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111a15;border:1px solid #26352b;border-radius:12px;padding:18px;margin-bottom:12px}
+.match p{font-size:13px;color:#91a095;margin-top:6px}
+button{background:#35df85;color:#07110b;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#20c46d}
+input,select{background:#111a15;color:white;border:1px solid #34473a;padding:12px;border-radius:8px;width:100%;margin:8px 0}
+.panel{background:#111a15;border:1px solid #26352b;border-radius:13px;padding:20px;margin-top:15px}
+footer{text-align:center;color:#718078;font-size:12px;padding:35px}
+@media(max-width:600px){
+.stats{grid-template-columns:1fr}
+.match{flex-wrap:wrap}
+.match button{width:100%}
+h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DITTT<span>VISION</span></div>
+<div class="status">● FOOTBALL ANALYTICS</div>
+</header>
+
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#matches">Matches</a>
+<a href="#analysis">Analysis</a>
+<a href="#predictions">Predictions</a>
+<a href="#about">About</a>
+</nav>
+
+<main id="dashboard">
+<h1>Football Intelligence</h1>
+<p class="sub">Analisis pertandingan sepak bola berbasis data dan statistik.</p>
+
+<div class="stats">
+<div class="card">
+<small>Data Provider</small>
+<h2 class="green">API-Football</h2>
+</div>
+<div class="card">
+<small>Analysis Engine</small>
+<h2>DitttVision AI</h2>
+</div>
+<div class="card">
+<small>Platform</small>
+<h2>Web + PWA</h2>
+</div>
+</div>
+
+<h3 class="section-title" id="matches">Match Analyzer</h3>
+<div class="panel">
+<label>Pilih tanggal pertandingan</label>
+<input type="date" id="matchDate">
+<label>Pilih kompetisi</label>
+<select id="league">
+<option value="">Semua kompetisi</option>
+</select>
+<button onclick="loadMatches()">Cari Pertandingan</button>
+<div id="matchesList" style="margin-top:20px">
+<p class="sub">Pilih tanggal untuk mencari pertandingan.</p>
+</div>
+</div>
+
+<h3 class="section-title" id="analysis">Match Analysis</h3>
+<div class="panel">
+<label>Home Team</label>
+<input id="home" placeholder="Nama tim kandang">
+<label>Away Team</label>
+<input id="away" placeholder="Nama tim tandang">
+<button onclick="analyze()">Analisis Pertandingan</button>
+<div id="result" style="margin-top:20px"></div>
+</div>
+
+<h3 class="section-title" id="predictions">Prediction Center</h3>
+<div class="card">
+<p class="sub">Hasil analisis akan ditampilkan di sini setelah mesin analisis dan sumber data berhasil dihubungkan.</p>
+<p class="green">Data statistik aktual akan menjadi dasar analisis.</p>
+</div>
+</main>
+
+<footer id="about">
+DITTTVISION © 2026<br><br>
+Football Intelligence Platform
+</footer>
+
+<script>
+const today = new Date();
+document.getElementById("matchDate").value =
+today.toISOString().slice(0,10);
+
+async function loadMatches(){
+document.getElementById("matchesList").innerHTML =
+'<p class="sub">Integrasi API sedang disiapkan pada tahap berikutnya.</p>';
+}
+
+function analyze(){
+const home=document.getElementById("home").value.trim();
+const away=document.getElementById("away").value.trim();
+
+if(!home || !away){
+alert("Masukkan kedua nama tim terlebih dahulu.");
+return;
+}
+
+document.getElementById("result").innerHTML =
+'<p class="green">Pertandingan berhasil dipilih.</p>'+
+'<h2 style="margin:15px 0">'+home+' vs '+away+'</h2>'+
+'<p class="sub">Menunggu integrasi data statistik aktual untuk melakukan analisis.</p>';
+}
+</script>
+</body>
+</html>
