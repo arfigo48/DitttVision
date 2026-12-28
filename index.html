@@ -553,7 +553,11 @@ function selectMatch(index){
     season:league.season,
     date:m.fixture.date
   };
-  console.log("DATA PERTANDINGAN:", selectedMatch);
+  alert(JSON.stringify({
+  leagueId: selectedMatch.leagueId,
+  season: selectedMatch.season,
+  homeId: selectedMatch.homeId
+}));
 
   showPage("analysis");
   $("analysisContent").innerHTML='<div class="loading">Menyiapkan analisis pertandingan...</div>';
